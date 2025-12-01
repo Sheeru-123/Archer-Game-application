@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name ="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Archer Shooting Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- TOP NAV -->
+   
+  <nav class="topnav">
+    <div class="nav-left">
+      <div class="brand">Archer Shooting Game</div>
+    </div>
+
+    <div class="nav-center">
+      <div class="quick-stats">
+        <div class="stat"><div class="stat-label">Best</div><div id="statBest" class="stat-value">0</div></div>
+        <div class="stat"><div class="stat-label">Games</div><div id="statGames" class="stat-value">0</div></div>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button id="viewLeaderboardBtn" class="nav-btn">Leaderboard</button>
+      
+
+      <div class="player-dropdown">
+        <button class="player-toggle" id="playerToggleBtn">
+          <span id="playerAvatar">🪶</span>
+          <span id="playerNameShort">—</span>
+          <span class="caret">▾</span>
+        </button>
+        <div class="player-menu hidden" id="playerMenu">
+          <div class="menu-row">
+            <input id="playerName" placeholder="Enter name" maxlength="20" />
+            <button id="saveNameBtn">Save</button>
+          </div>
+          <div class="menu-row small">
+            <button id="openSettingsBtn">Settings</button>
+            <button id="openHelpBtn">Help</button>
+          </div>
+          <div class="menu-row small">
+            <button id="logoutBtn" class="danger">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- small info -->
+  <div class="info">
+    Move: <span>↑ / ↓</span> or <span>W / S</span> &nbsp;|&nbsp;
+    Shoot: <span>Space</span>
+  </div>
+
+  <div class="controls">
+    <button id="startBtn">Start Game</button>
+    <button id="stopBtn">Stop Game</button>
+  </div>
+
+  <!-- wrapper so countdown and overlays can appear over the canvas -->
+  <div class="game-wrapper">
+    <div id="countdown" class="countdown" aria-hidden="true"></div>
+    <canvas id="gameCanvas" width="1000" height="315"></canvas>
+
+    <!-- leaderboard overlay -->
+    <div id="leaderboardOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="overlay-card">
+        <h2>Leaderboard</h2>
+        <div class="leaderboard-pos" id="yourPosition"></div>
+        <table id="leaderboardTable">
+          <thead>
+            <tr><th>#</th><th>Player</th><th>Score</th><th>Date</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="overlay-actions">
+          <button id="closeLeaderboardBtn">Close</button>
+          <button id="resetLeaderboardBtn">Reset Leaderboard</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- settings overlay -->
+    <div id="settingsOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="overlay-card">
+        <h2>Settings</h2>
+        <div class="setting-row">
+          <label><input type="checkbox" id="toggleSound" checked /> Enable Sound (placeholder)</label>
+        </div>
+        <div class="setting-row">
+          <label><input type="checkbox" id="toggleTheme" /> Dark Theme</label>
+        </div>
+        <div class="overlay-actions">
+          <button id="closeSettingsBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- help overlay -->
+    <div id="helpOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="overlay-card">
+        <h2>Help & Controls</h2>
+        <ul class="help-list">
+        <li>Move: Arrow Up / Down or W / S</li>
+          <li>Shoot: Space</li>
+          <li>Start: Click "Start Game" (or press S)</li>
+          <li>Open Leaderboard: Click Leaderboard or press L</li>
+          <li>Tip: Golden targets give +50 points</li>
+        </ul>
+        <div class="overlay-actions">
+          <button id="closeHelpBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- in-page HUD -->
+  <div class="hud">
+    <div id="hudPlayer">Player: —</div>
+    <div id="hudScore">Score: 0</div>
+    <div id="hudTime">Time: 60s</div>
+  </div>
+
+  <div class="tip"><b>Hit as many targets as you can in 60 seconds!</b></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

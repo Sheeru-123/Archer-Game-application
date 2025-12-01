@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name ="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Login</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Oleo+Script:wght@400;700&display=swap');
+    body {
+      font-family: Arial, sans-serif;
+      background-image:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOHawenVReW9dw6VyLZC90F3z4uzqiy6YySw&s');
+      color: #fff;
+      height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Bungee", sans-serif;
+    }
+    
+    h2{
+      color: black;
+    }
+    .login-box {
+      background-image:url('https://wallpapers.com/images/hd/white-pc-kdhvtd2i2e3em761.jpg'); 
+        
+      padding: 40px;
+      border-radius: 12px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0px 0px 15px rgba(255,255,255,0.1); 
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: none;
+    }
+    button {
+      width: 30%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      background:rgb(17, 0, 255);
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background: #dc3a0d;
+    }
+    .error {
+      color: #120801;
+      margin-top: 8px;
+      display: none;
+    }
+    #username,#password{
+      background-color: black;
+      color: white;
+
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>Archer Game Login</h2>
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="login()">Login</button>
+    <p class="error" id="errorMsg">Invalid username or password!</p>
+  </div>
+
+  
+    <script>
+function login() {
+    const user = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value.trim();
+
+    if (user !== "" && pass !== "") {
+        window.location.href = "main.html"; // login successful
+    } else {
+        document.getElementById("errorMsg").style.display = "block";
+    }
+}
+</script>
+  
+
+</body>
+</html>

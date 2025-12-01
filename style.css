@@ -1,0 +1,283 @@
+ @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Oleo+Script:wght@400;700&display=swap');
+/* base and nav styles */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  /* font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; */
+  background: radial-gradient(circle at top, #e25214 0, #ecde0f 55%, #e20b0b 100% );
+  /* background-image: url(''); */
+  color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 5px;
+  min-height: 100vh;
+  
+  
+  font-family: "Bungee", sans-serif;
+
+/* TOP NAV */
+.topnav {
+  width: 100%;
+  max-width: 1100px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:5px 5px;
+  margin-bottom:8px;
+background-image: url('https://cdn.wallpapersafari.com/76/60/7Xitnf.jpg');
+  border-radius: 10px;
+}
+
+.brand
+ { 
+  font-weight:700; 
+  font-size:1.15rem; 
+  color: white;
+}
+
+.nav-center
+ { 
+  display:flex; 
+  align-items:center;
+   justify-content:center;
+    flex:1; 
+  }
+.quick-stats 
+{
+   display:flex; 
+   gap:12px; 
+   align-items:center; 
+   color: white;
+   background-color: #020617;
+  
+  }
+.stat 
+{ 
+  text-align:center;
+  background: rgba(0,0,0,0.15); 
+  padding:6px 10px; 
+  border-radius:8px; 
+}
+.stat-label 
+{ 
+  font-size:11px;
+   opacity:0.8; 
+  }
+.stat-value
+ { 
+  font-weight:800;
+   font-size:1.05rem; 
+   color:white;
+  }
+
+/* nav right */
+.nav-right 
+{ 
+  display:flex;
+   gap:15px; 
+   align-items:center; 
+   
+   
+  }
+
+/* player dropdown */
+.player-dropdown 
+{
+   position:relative; 
+  }
+.player-toggle 
+{
+  display:flex;
+   align-items:center; 
+   gap:8px;
+    padding:6px 10px; 
+    border-radius:8px;
+     border:none; 
+     background:#111827;
+      color:#e5e7eb; 
+      cursor:pointer;
+}
+.player-toggle .caret 
+{ 
+  opacity:0.8; 
+  font-size:0.85rem; 
+}
+.player-menu {
+  position:absolute; 
+  right:0; 
+  top:calc(100% + 8px); 
+  width:280px; 
+  background: linear-gradient(180deg,#071022 0,#04101a 100%); 
+  border-radius:10px; 
+  padding:10px; 
+  box-shadow:0 18px 50px rgba(0,0,0,0.6);
+  z-index:40;
+}
+.player-menu.hidden 
+{ 
+  display:none; 
+}
+.player-menu .menu-row 
+{ 
+  margin-bottom:8px;
+   display:flex;
+    gap:8px;
+   }
+.player-menu input
+ {
+   flex:1;
+    padding:6px 8px;
+    border-radius:6px;
+    border:1px solid rgba(148,163,184,0.2); 
+    background:#071022; 
+    color:#e5e7eb;
+   }
+.player-menu button 
+{
+   padding:6px 8px;
+    border-radius:6px;
+     border:none; 
+     background:#2563eb;
+      color:white;
+       cursor:pointer;
+    }
+.player-menu .small button 
+{
+   background:#111827; 
+  }
+
+/* danger button */
+button.danger
+ {
+   background: #7f1d1d; 
+   color: #ffecec; 
+  }
+
+/* small info and controls */
+.info
+ {
+   font-size:0.9rem;
+   opacity:0.9; 
+   margin-bottom:8px; 
+   text-align:center;
+   }
+.controls 
+{ 
+  margin:10px 0;
+  display:flex; 
+  gap:10px;
+  justify-content:center;
+  
+ }
+button
+ { 
+  padding:6px 14px;
+  border-radius:999px; 
+  border:1px solid rgba(148,163,184,0.7);
+  background:#111827;
+  color:#e5e7eb;
+  cursor:pointer;
+   font-size:0.9rem;
+   font-family: "Bungee", sans-serif;
+  }
+button:hover 
+{ 
+  background:#1f2937;
+ }
+
+/* wrapper positions the canvas and lets overlays appear */
+.game-wrapper
+ { 
+  position: relative;
+   display:inline-block;
+   }
+
+/* canvas styling */
+canvas {
+  border-radius: 18px;
+  border: 2px solid rgba(148, 163, 184, 0.6);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  background: linear-gradient(to top, #020617, #020617 60%, #020617 60%);
+  display:block;
+}
+
+/* Countdown overlay */
+.countdown 
+{
+   position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); font-size: 84px;
+   color: #facc15;
+    font-weight: 800; 
+    display: none;
+     text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      pointer-events: none; 
+      -webkit-user-select: none; 
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+       text-align: center; 
+      }
+.countdown.go 
+{ 
+  animation: goPulse 700ms ease-out;
+ }
+@keyframes goPulse  { 0% { transform: translate(-50%,-50%) scale(0.6); opacity:0 } 50% { transform: translate(-50%,-50%) scale(1.08); opacity:1 } 100% { transform: translate(-50%,-50%) scale(1); opacity:1 } }
+
+/* HUD */
+.hud
+ { 
+  width: 960px;
+   max-width: calc(100vw - 40px);
+   display:flex; 
+   justify-content: space-between; 
+   gap:10px; 
+   margin-top:10px; 
+   color:#e5e7eb;
+    align-items:center; 
+   
+  }
+.hud div 
+{
+  /* background: rgba(51, 51, 229, 0.25);  */
+  background-color:blueviolet;
+  padding:6px 10px;
+   border-radius:8px; 
+   font-weight:600;
+   }
+
+/* overlay (leaderboard/settings/help) */
+.overlay { position:absolute; inset:0; background: rgba(2,6,23,0.6); display:flex; justify-content:center; align-items:center; z-index:30; padding:18px; }
+.overlay.hidden { display:none; }
+.overlay-card { background: linear-gradient(180deg,#0b1220 0,#071022 100%); color:#e5e7eb; border-radius:12px; padding:18px; width:520px; max-width:92%; box-shadow:0 20px 60px rgba(0,0,0,0.7); }
+.overlay-card h2 { margin-bottom:8px; }
+#leaderboardTable { width:100%; border-collapse:collapse; margin-top:6px; }
+#leaderboardTable th, #leaderboardTable td { padding:8px 6px; text-align:left; font-size:0.95rem; border-bottom:1px solid rgba(229,231,235,0.03); }
+.leaderboard-pos { margin-bottom:8px; font-weight:700; color:#facc15; }
+
+/* overlay actions */
+.overlay-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:12px; }
+.overlay-actions button { padding:6px 10px; border-radius:6px; cursor:pointer; }
+
+/* floating score popups */
+.floating-score { position:absolute; pointer-events:none; font-weight:800; font-size:18px; color:#fff; text-shadow:0 3px 8px rgba(0,0,0,0.5); }
+
+/* help list */
+.help-list { margin-left: 12px; margin-top:8px; }
+
+/* responsive */
+@media (max-width:860px) {
+  .topnav { flex-direction:column; align-items:flex-start; gap:8px; }
+  .nav-center { order:3; width:100%; display:flex; justify-content:flex-start; }
+  .player-menu { right:8px; left:8px; width:auto; }
+  .hud { flex-direction:column; align-items:flex-start; gap:6px; }
+}
+.tip
+{
+  color:black;
+  padding: 25px;
+}
+}
